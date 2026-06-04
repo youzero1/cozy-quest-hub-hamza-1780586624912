@@ -1,16 +1,27 @@
 export type QuestType = 'daily' | 'weekly' | 'epic';
-export type CompletionState = 'pending' | 'early' | 'ontime' | 'grace' | 'missed';
+export type HabitFrequency = 'daily' | 'weekly' | 'monthly';
+export type Mood = 'calm' | 'happy' | 'excited' | 'proud' | 'sleepy';
+
+export type Avatar = {
+  name: string;
+  bodyType: 'round' | 'tall' | 'small';
+  hairStyle: 'short' | 'long' | 'curly' | 'bun' | 'hat';
+  hairColor: string;
+  skinTone: string;
+  outfitColor: string;
+  accessory: 'none' | 'glasses' | 'flower' | 'scarf';
+};
 
 export type Task = {
   id: string;
   title: string;
   notes?: string;
   questType: QuestType;
-  targetDate?: string; // ISO date
+  targetDate?: string;
   graceDays: number;
   completed: boolean;
   completedAt?: string;
-  completionState: CompletionState;
+  completionState: 'pending' | 'early' | 'ontime' | 'grace' | 'missed';
   xpReward: number;
   coinReward: number;
   projectId?: string;
@@ -26,8 +37,6 @@ export type Project = {
   createdAt: string;
 };
 
-export type HabitFrequency = 'daily' | 'weekly' | 'monthly';
-
 export type Habit = {
   id: string;
   title: string;
@@ -35,24 +44,12 @@ export type Habit = {
   frequency: HabitFrequency;
   streak: number;
   bestStreak: number;
-  lastCompletedDate?: string; // YYYY-MM-DD
-  history: string[]; // list of YYYY-MM-DD
+  lastCompletedDate?: string;
+  history: string[];
   createdAt: string;
 };
 
-export type Mood = 'happy' | 'excited' | 'sleepy' | 'proud' | 'encouraging' | 'calm';
-
-export type Avatar = {
-  name: string;
-  bodyType: 'round' | 'tall' | 'small';
-  hairStyle: 'short' | 'long' | 'curly' | 'bun' | 'hat';
-  hairColor: string;
-  skinTone: string;
-  outfitColor: string;
-  accessory: 'none' | 'glasses' | 'flower' | 'scarf';
-};
-
-export type WorldArea = {
+export type Area = {
   id: string;
   name: string;
   emoji: string;
@@ -86,12 +83,12 @@ export type AppState = {
   level: number;
   coins: number;
   streak: number;
-  lastCheckIn?: string; // YYYY-MM-DD
+  lastCheckIn?: string;
+  mood: Mood;
   tasks: Task[];
   projects: Project[];
   habits: Habit[];
-  areas: WorldArea[];
+  areas: Area[];
   achievements: Achievement[];
   shop: ShopItem[];
-  mood: Mood;
 };
