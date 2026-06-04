@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fdf6ec;
+  --color-cream-deep: #f6ead3;
+  --color-moss: #7fa86b;
+  --color-moss-deep: #4f7a3f;
+  --color-bark: #6b4f3a;
+  --color-acorn: #c98a3a;
+  --color-acorn-deep: #a76a25;
+  --color-berry: #d96a7a;
+  --color-sky: #a8d8ea;
+  --color-lavender: #c9b8e8;
+  --color-sun: #f4c75c;
+  --color-leaf: #b7d99a;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito", "Quicksand", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(180deg, #fdf6ec 0%, #f5ecd7 100%);
+  color: #4a3a2a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Soft scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #e6d6b8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: #d8c39a; }
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float-slow { animation: float-slow 4s ease-in-out infinite; }
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.03); }
+}
+.animate-bounce-soft { animation: bounce-soft 1.6s ease-in-out infinite; }
+
+@keyframes pop-in {
+  0% { transform: scale(0.85); opacity: 0; }
+  60% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop-in { animation: pop-in 0.4s ease-out; }
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+.animate-sparkle { animation: sparkle 2s ease-in-out infinite; }
+
+@keyframes drift {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(20px); }
+  100% { transform: translateX(0); }
+}
+.animate-drift { animation: drift 8s ease-in-out infinite; }
+
+.cozy-card {
+  background: rgba(255, 251, 240, 0.85);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(201, 138, 58, 0.15);
+  box-shadow: 0 4px 20px rgba(107, 79, 58, 0.08);
+}
